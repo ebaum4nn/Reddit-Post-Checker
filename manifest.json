@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Post Checker",
+  "version": "0.1.0",
+  "description": "Checks your draft against a subreddit's rules before you post.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.reddit.com/*", "https://api.anthropic.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.reddit.com/*", "https://old.reddit.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}

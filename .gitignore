@@ -1,0 +1,16 @@
+node_modules/
+dist/
+
+# Secrets
+api.txt
+.env
+.env.*
+*.pem
+*.key
+
+# Private notes (not for the public repo)
+PROJECT_OVERVIEW.md
+CASE_STUDY_NOTES.md
+
+# Local editor files
+*.code-workspace
