@@ -62,7 +62,7 @@ function render(verdict: Verdict, pre: Violation[], profile: UserProfile | null 
   const nodes: Node[] = [
     el("div", `font-weight:700;font-size:15px;color:${COLORS[verdict.overall]};`, `${verdict.overall.toUpperCase()}${score}`),
   ];
-  const read = `Read from composer: title ${draft.title.length} chars · body ${draft.body.length} chars · flair ${draft.flair || "none"} · NSFW ${draft.nsfw === null ? "?" : draft.nsfw ? "on" : "off"}`;
+  const read = `Read from composer: title ${draft.title.length} chars · body ${draft.body.length} chars · link ${draft.url || "none"} · flair ${draft.flair || "none"} · NSFW ${draft.nsfw === null ? "?" : draft.nsfw ? "on" : "off"}`;
   nodes.push(el("div", "color:#888;font-size:11px;margin:4px 0;", read));
   if (profile) nodes.push(profileBlock(profile, sub));
   else nodes.push(el("div", "color:#888;font-size:12px;margin:6px 0;", "Profile unavailable (not logged in?), so age and karma rules weren't checked."));

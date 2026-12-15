@@ -86,7 +86,7 @@ export function readDraft(): Draft {
   const titleEl = deepQuery("textarea[name='title'], input[name='title'], [slot='title'] textarea");
   const title = valueOf(titleEl);
   const body = readBody(titleEl);
-  const url = valueOf(deepQuery("input[name='url'], textarea[name='url']")).trim();
+  const url = valueOf(deepQuery("textarea[name='link'], input[name='link'], input[name='url'], textarea[name='url']")).trim();
   const flairEl = deepQuery("[data-testid='flair-selected'], flair-selector [slot='selected'], .flair-selected");
   const flair = flairEl?.textContent?.trim() ?? "";
 
