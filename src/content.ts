@@ -1,4 +1,4 @@
-import { isSubmitPage, readDraft } from "./selectors";
+import { isSubmitPage, looksEncoded, readDraft } from "./selectors";
 import { ageLabel } from "./profile";
 import type { Draft, Request, Response, UserProfile, Verdict, Violation } from "./types";
 
@@ -78,6 +78,7 @@ async function run(btn: HTMLButtonElement) {
   const draft = readDraft();
   if (!draft.subreddit) return show([el("div", "", "Pick a community first so I know which rules to check.")]);
   if (!draft.title) return show([el("div", "", "Couldn't read a title from the composer.")]);
+  if (looksEncoded(draft.body)) return show([el("div", `color:${COLORS.fail};`, "Couldn't read the post body, so nothing was checked.")]);
 
   btn.disabled = true;
   btn.textContent = "Checking…";

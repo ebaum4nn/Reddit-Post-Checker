@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { precheck } from "../src/precheck";
 import { buildUserPrompt, parseVerdict } from "../src/prompt";
+import { looksEncoded } from "../src/selectors";
 import type { Draft, PostRequirements } from "../src/types";
 
 const draft: Draft = { subreddit: "test", title: "Hello", body: "body text", flair: "", postType: "text", url: "", nsfw: null };
@@ -33,6 +34,20 @@ describe("precheck", () => {
 
   it("passes a compliant draft", () => {
     expect(precheck({ ...draft, flair: "Discussion" }, { is_flair_required: true, title_text_max_length: 300 })).toEqual([]);
+  });
+});
+
+describe("looksEncoded", () => {
+  it("catches long token-like strings", () => {
+    expect(looksEncoded("03AFcWeA5xY_-9".repeat(180))).toBe(true);
+    expect(looksEncoded("dGVzdCBib2R5IDEyMw+/".repeat(20) + "==")).toBe(true);
+  });
+
+  it("leaves real drafts alone", () => {
+    expect(looksEncoded("")).toBe(false);
+    expect(looksEncoded("test body 123")).toBe(false);
+    expect(looksEncoded("A long post with ordinary words. ".repeat(100))).toBe(false);
+    expect(looksEncoded(`https://example.com/search?q=${"a".repeat(300)}`)).toBe(false);
   });
 });
 

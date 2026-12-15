@@ -55,7 +55,17 @@ export function isSubmitPage(): boolean {
   return /\/submit(\/|$)/i.test(location.pathname);
 }
 
-/** Every text editor on the page except title/search/comment boxes; returns the one with the most text. */
+/** False for display:none and visibility:hidden fields, which can hold tokens or editor state. */
+function isVisible(el: Element): boolean {
+  return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
+}
+
+/** A long unbroken run of base64 / base64url / token characters rather than prose. */
+export function looksEncoded(text: string): boolean {
+  return text.length >= 200 && /^[A-Za-z0-9+/=_.-]+$/.test(text);
+}
+
+/** Every visible text editor except title/search/comment boxes; returns the one with the most text. */
 function readBody(titleEl: Element | null): string {
   const editors = deepQueryAll(
     "textarea, [contenteditable]:not([contenteditable='false']), [data-lexical-editor], .ProseMirror, [role='textbox']",
@@ -63,6 +73,7 @@ function readBody(titleEl: Element | null): string {
   let best = "";
   for (const e of editors) {
     if (e === titleEl || titleEl?.contains(e) || e.contains(titleEl)) continue;
+    if (!isVisible(e)) continue;
     const hint = `${e.getAttribute("name") ?? ""} ${e.getAttribute("aria-label") ?? ""} ${e.getAttribute("placeholder") ?? ""}`;
     if (/title|search|comment/i.test(hint)) continue;
     const text = valueOf(e).trim();
